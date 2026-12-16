@@ -59,12 +59,14 @@ int main() {
         cout << "\n=== Library Manager ===\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Search Book by ID\n";
         cout << "0. Exit\n";
         cout << "Choice: ";
         cin >> choice;
 
         if (choice == 1) addBook();
         else if (choice == 2) displayBooks();
+        else if (choice == 3) searchBook();
         else if (choice == 0) break;
         else cout << "Invalid choice!\n";
     }
