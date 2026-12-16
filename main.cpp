@@ -53,6 +53,42 @@ void searchBook() {
     cout << "Book not found.\n";
 }
 
+void issueBook() {
+    int id;
+    cout << "Enter Book ID to issue: ";
+    cin >> id;
+    for (auto& b : library) {
+        if (b.id == id) {
+            if (b.isAvailable) {
+                b.isAvailable = false;
+                cout << "Book issued successfully.\n";
+            } else {
+                cout << "Book is already issued.\n";
+            }
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
+void returnBook() {
+    int id;
+    cout << "Enter Book ID to return: ";
+    cin >> id;
+    for (auto& b : library) {
+        if (b.id == id) {
+            if (!b.isAvailable) {
+                b.isAvailable = true;
+                cout << "Book returned successfully.\n";
+            } else {
+                cout << "Book was not issued.\n";
+            }
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     int choice;
     while (true) {
@@ -60,6 +96,8 @@ int main() {
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
         cout << "3. Search Book by ID\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
         cout << "0. Exit\n";
         cout << "Choice: ";
         cin >> choice;
@@ -67,6 +105,8 @@ int main() {
         if (choice == 1) addBook();
         else if (choice == 2) displayBooks();
         else if (choice == 3) searchBook();
+        else if (choice == 4) issueBook();
+        else if (choice == 5) returnBook();
         else if (choice == 0) break;
         else cout << "Invalid choice!\n";
     }
