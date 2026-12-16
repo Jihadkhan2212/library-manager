@@ -102,6 +102,13 @@ int main() {
         cout << "Choice: ";
         cin >> choice;
 
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input! Please enter a number.\n";
+            continue;
+        }
+
         if (choice == 1) addBook();
         else if (choice == 2) displayBooks();
         else if (choice == 3) searchBook();
