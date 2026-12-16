@@ -1,0 +1,59 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+struct Book {
+    int id;
+    string title;
+    string author;
+    bool isAvailable;
+};
+
+vector<Book> library;
+
+void addBook() {
+    Book b;
+    cout << "Enter Book ID: ";
+    cin >> b.id;
+    cin.ignore();
+    cout << "Enter Title: ";
+    getline(cin, b.title);
+    cout << "Enter Author: ";
+    getline(cin, b.author);
+    b.isAvailable = true;
+    library.push_back(b);
+    cout << "Book added successfully!\n";
+}
+
+void displayBooks() {
+    if (library.empty()) {
+        cout << "No books in library.\n";
+        return;
+    }
+    for (const auto& b : library) {
+        cout << "ID: " << b.id << " | Title: " << b.title 
+             << " | Author: " << b.author 
+             << " | Status: " << (b.isAvailable ? "Available" : "Issued") << "\n";
+    }
+}
+
+int main() {
+    int choice;
+    while (true) {
+        // --- MENU SECTION ---
+        cout << "\n=== Library Manager ===\n";
+        cout << "1. Add Book\n";
+        cout << "2. Display All Books\n";
+        cout << "0. Exit\n";
+        cout << "Choice: ";
+        cin >> choice;
+
+        if (choice == 1) addBook();
+        else if (choice == 2) displayBooks();
+        else if (choice == 0) break;
+        else cout << "Invalid choice!\n";
+    }
+    return 0;
+}
