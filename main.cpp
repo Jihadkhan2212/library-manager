@@ -39,10 +39,45 @@ void displayBooks() {
     }
 }
 
+void issueBook() {
+    int id;
+    cout << "Enter Book ID to issue: ";
+    cin >> id;
+    for (auto& b : library) {
+        if (b.id == id) {
+            if (b.isAvailable) {
+                b.isAvailable = false;
+                cout << "Book issued successfully.\n";
+            } else {
+                cout << "Book is already issued.\n";
+            }
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
+void returnBook() {
+    int id;
+    cout << "Enter Book ID to return: ";
+    cin >> id;
+    for (auto& b : library) {
+        if (b.id == id) {
+            if (!b.isAvailable) {
+                b.isAvailable = true;
+                cout << "Book returned successfully.\n";
+            } else {
+                cout << "Book was not issued.\n";
+            }
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     int choice;
     while (true) {
-        // --- MENU SECTION ---
         cout << "\n=== Library Manager ===\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
