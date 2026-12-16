@@ -39,10 +39,23 @@ void displayBooks() {
     }
 }
 
+void searchBook() {
+    int searchId;
+    cout << "Enter Book ID to search: ";
+    cin >> searchId;
+    for (const auto& b : library) {
+        if (b.id == searchId) {
+            cout << "Found -> Title: " << b.title << " by " << b.author 
+                 << " (" << (b.isAvailable ? "Available" : "Issued") << ")\n";
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     int choice;
     while (true) {
-        // --- MENU SECTION ---
         cout << "\n=== Library Manager ===\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
